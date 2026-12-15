@@ -5,7 +5,8 @@ from faster_whisper import WhisperModel
 url = input("Paste a TikTok/YouTube link: ")
 
 # 1. download video (best mp4, includes real audio)
-opts = {"format": "best", "outtmpl": "video.%(ext)s", "quiet": True}
+fmt = "bestaudio" if "youtube" in url else "best"
+opts = {"format": fmt, "outtmpl": "video.%(ext)s", "quiet": True}
 with yt_dlp.YoutubeDL(opts) as ydl:
     info = ydl.extract_info(url, download=True)
     title = info.get("title", "Untitled")
