@@ -24,12 +24,11 @@ Turn TikTok / YouTube links into categorized learning materials — transcripts,
 pip install -r requirements.txt
 ollama pull qwen2.5:7b
 
-Run
-bash
+## Run
 streamlit run app.py
 Open http://localhost:8501, paste a link, click Process.
 
-Project Structure
+## Project Structure
 text
 clipnote/
 ├── app.py              # Streamlit UI
@@ -41,7 +40,7 @@ clipnote/
 │   └── analyzer.py     # Ollama prompts
 ├── requirements.txt
 └── README.md
-Notes
+## Notes
 TikTok audio-only format returns background music — use video format (best).
 
 YouTube works without cookies for most videos; some trigger a bot check.
