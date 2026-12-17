@@ -1,0 +1,7 @@
+DB = "clipnote.db"
+WHISPER_MODEL = "base"
+WHISPER_DEVICE = "cpu"
+WHISPER_COMPUTE = "int8"
+LLM_MODEL = "qwen2.5:7b"
+OLLAMA_URL = "http://127.0.0.1:11434/api/generate"
+LANGUAGE = "en"
