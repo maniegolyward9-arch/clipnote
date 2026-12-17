@@ -1,9 +1,9 @@
 import streamlit as st
 import json, os
-from core.database import init_db, save_material, get_materials, save_flashcards
+from core.database import init_db, save_material, get_materials, save_flashcards, get_skills, link_skill, add_skill
 from core.downloader import download
 from core.transcriber import transcribe
-from core.analyzer import analyze, generate_study
+from core.analyzer import analyze, generate_study, build_curriculum, extract_skills
 
 init_db()
 
@@ -12,6 +12,19 @@ def process(url):
     text = transcribe(path)
     meta = analyze(text)
     save_material(url, title, text, meta)
+
+    skills_found = extract_skills(text)
+    for name in skills_found:
+        add_skill(name)
+    conn = init_db()
+    mid = conn.execute("SELECT id FROM materials ORDER BY id DESC LIMIT 1").fetchone()[0]
+    conn.close()
+    all_skills = get_skills()
+    for name in skills_found:
+        sid = next((s[0] for s in all_skills if s[1] == name), None)
+        if sid:
+            link_skill(mid, sid)
+
     os.remove(path)
     return title, meta
 
@@ -23,6 +36,20 @@ if st.button("Process") and url:
         title, meta = process(url)
     st.success(f"Done: {title}")
     st.json(meta)
+
+with st.sidebar:
+    st.header("🎯 Curriculum")
+    skills = get_skills()
+    skill_names = [s[1] for s in skills]
+    chosen = st.multiselect("Select skills to learn", skill_names)
+
+    if st.button("Build Curriculum") and chosen:
+        mats = "\n".join(f"- {r[1]}: {r[4]}" for r in get_materials())
+        with st.spinner("Building..."):
+            st.session_state["curriculum"] = build_curriculum(mats, chosen)
+
+    if "curriculum" in st.session_state:
+        st.json(st.session_state["curriculum"])
 
 st.divider()
 st.subheader("Saved Materials")

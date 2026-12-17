@@ -36,3 +36,31 @@ Return ONLY valid JSON with keys:
 Transcript: {text[:6000]}"""
     res = _call(prompt) or {}
     return res.get("flashcards", []), res.get("quiz", [])
+
+def map_material_to_skills(title, summary, skills):
+    prompt = f"""Given this material and a list of target skills, decide which skills it teaches.
+Return ONLY valid JSON: {{"skills": ["..."]}} — only from the provided list.
+
+Material title: {title}
+Summary: {summary}
+Available skills: {skills}"""
+    res = _call(prompt) or {}
+    return res.get("skills", [])
+
+def build_curriculum(materials, skills):
+    prompt = f"""You are a curriculum designer. Using these learning materials and target skills, build an ordered curriculum.
+Return ONLY valid JSON with keys:
+- "modules": list of {{"title": "...", "skills": ["..."], "materials": ["material title", ...], "goal": "..."}}
+- "gaps": list of skills or subtopics with insufficient/zero materials
+
+Target skills: {skills}
+Materials (title + summary):
+{materials}"""
+    return _call(prompt) or {"modules": [], "gaps": []}
+def extract_skills(text):
+    prompt = f"""From this transcript, list the 2-4 broad skills or topics a learner would gain.
+Return ONLY valid JSON: {{"skills": ["skill1", "skill2"]}}. Keep each skill short (1-3 words).
+
+Transcript: {text[:4000]}"""
+    res = _call(prompt) or {}
+    return res.get("skills", [])
