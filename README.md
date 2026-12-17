@@ -20,7 +20,6 @@ Turn TikTok / YouTube links into categorized learning materials — transcripts,
 
 ## Setup
 
-```bash
 pip install -r requirements.txt
 ollama pull qwen2.5:7b
 
