@@ -39,6 +39,7 @@ clipnote/
 │   └── analyzer.py     # Ollama prompts
 ├── requirements.txt
 └── README.md
+
 ## Notes
 TikTok audio-only format returns background music — use video format (best).
 
