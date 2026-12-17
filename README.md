@@ -27,19 +27,6 @@ ollama pull qwen2.5:7b
 streamlit run app.py
 Open http://localhost:8501, paste a link, click Process.
 
-## Project Structure
-text
-clipnote/
-├── app.py              # Streamlit UI
-├── core/
-│   ├── config.py       # constants
-│   ├── database.py     # SQLite
-│   ├── downloader.py   # yt-dlp
-│   ├── transcriber.py  # faster-whisper
-│   └── analyzer.py     # Ollama prompts
-├── requirements.txt
-└── README.md
-
 ## Notes
 TikTok audio-only format returns background music — use video format (best).
 
